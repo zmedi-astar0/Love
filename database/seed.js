@@ -1,4 +1,4 @@
-// بيانات أولية مشتركة بين SQLite و Supabase (تُزرع عند بدء الخادم وتُولَّد منها SQL في schema.sql)
+//بيانات أولية مشتركة بين SQLite و Supabase (تُزرع عند بدء الخادم وتُولَّد منها SQL في schema.sql)
 export const GIFTS = [
   { id: 'rose_red', name: 'وردة حمراء', kind: 'flower', description: 'وردة تقول كل شيء', art: 'g_rose', effect: 'petals', sort: 1 },
   { id: 'bouquet', name: 'باقة ورد', kind: 'flower', description: 'باقة من أجمل الزهور', art: 'g_bouquet', effect: 'petals', sort: 2 },
