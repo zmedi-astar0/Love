@@ -1,0 +1,96 @@
+/* ========== واجهات الألعاب ========== */
+.game-wrap { display: grid; gap: var(--sp-4); }
+.game-head { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; }
+.scoreboard { display: flex; gap: 8px; flex-wrap: wrap; }
+.score-pill { display: inline-flex; align-items: center; gap: 8px; padding: 4px 14px 4px 6px; border-radius: 999px; background: var(--glass-strong); border: 1px solid var(--border); transition: .3s; }
+.score-pill.turn { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+.score-pill b { font-size: 1.1rem; min-width: 1.5ch; text-align: center; }
+.game-stage { min-height: 200px; }
+.gm-center { display: grid; gap: var(--sp-4); justify-items: center; text-align: center; padding: var(--sp-3); }
+.gm-row { display: flex; gap: var(--sp-3); flex-wrap: wrap; justify-content: center; width: 100%; }
+.gm-two { display: grid; gap: var(--sp-3); grid-template-columns: 1fr 1fr; width: 100%; text-align: start; } @media (max-width: 560px) { .gm-two { grid-template-columns: 1fr; } }
+.gm-btn { min-height: 52px; padding: 10px 20px; border-radius: var(--r-md); border: 1px solid var(--border); background: var(--glass-strong); font-weight: 700; cursor: pointer; transition: transform .2s var(--ease), background .2s, border-color .2s; box-shadow: inset 0 1px 0 rgba(255,255,255,.25); }
+.gm-btn:hover:not(:disabled) { transform: translateY(-3px); } .gm-btn:disabled { cursor: default; opacity: .75; }
+.gm-btn.big { display: grid; gap: 6px; justify-items: center; min-width: 110px; padding: 18px; } .gm-btn .xl { width: 44px; height: 44px; }
+.gm-btn.sel { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 30%, transparent); }
+.gm-btn.right { border-color: var(--good); background: color-mix(in srgb, var(--good) 30%, transparent); opacity: 1; } .gm-btn.wrong { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 28%, transparent); opacity: 1; }
+.gm-last { display: flex; gap: 14px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.q-text { max-width: 28ch; min-height: 2.4em; } .q-choices { display: grid; gap: 10px; width: min(520px, 100%); }
+.ttt { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: min(330px, 100%); }
+.ttt-cell { aspect-ratio: 1; border-radius: var(--r-md); border: 1px solid var(--border); background: var(--glass-strong); font-size: 2.6rem; font-weight: 900; cursor: pointer; transition: .2s; }
+.ttt-cell:not(:disabled):hover { background: var(--glass); transform: scale(1.04); } .ttt-cell:disabled { cursor: default; }
+.ttt-cell.X, .mk.X { color: var(--accent); } .ttt-cell.O, .mk.O { color: var(--orb3); } .ttt-cell.win { background: color-mix(in srgb, var(--good) 35%, transparent); border-color: var(--good); }
+.mem { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: min(380px, 100%); }
+.mem-card { aspect-ratio: 1; position: relative; border: 0; background: none; perspective: 600px; cursor: pointer; padding: 0; }
+.mem-card .face { position: absolute; inset: 0; display: grid; place-items: center; border-radius: var(--r-md); backface-visibility: hidden; transition: transform .5s var(--ease); border: 1px solid var(--border); }
+.mem-card .face .icon { width: 44%; height: 44%; }
+.mem-card .back { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: var(--accent-ink); }
+.mem-card .front { background: var(--glass-strong); transform: rotateY(180deg); color: var(--accent); }
+.mem-card.up .back { transform: rotateY(180deg); } .mem-card.up .front { transform: rotateY(360deg); }
+.mem-card.mine .front { border-color: var(--accent); } .mem-card.theirs .front { border-color: var(--orb3); color: var(--orb3); }
+.type-text { font-size: 1.3rem; line-height: 2; user-select: none; width: 100%; } .type-bars { display: grid; gap: 8px; width: 100%; text-align: start; } .type-bars span { font-size: var(--fs-xs); color: var(--text-dim); }
+.big-count { font-size: 5rem; font-weight: 900; } .word { display: flex; gap: 8px; direction: rtl; justify-content: center; flex-wrap: wrap; }
+.slot { width: 44px; height: 54px; border-bottom: 4px solid var(--border); display: grid; place-items: center; font-size: 1.8rem; font-weight: 800; } .slot.on { border-color: var(--accent); }
+.keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 6px; width: min(520px, 100%); } .key { min-height: 44px; padding: 0; } .key.used { opacity: .25; }
+.swatch { width: 30px; height: 30px; border-radius: 50%; border: 3px solid transparent; cursor: pointer; } .swatch.on { border-color: var(--text); transform: scale(1.15); }
+.board { display: grid; gap: 10px; width: 100%; } .board-canvas { width: 100%; border-radius: var(--r-lg); background: #fffdf8; box-shadow: 0 20px 40px -20px var(--shadow); cursor: crosshair; aspect-ratio: 4/3; }
+.board-tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: center; padding: 8px; border-radius: 999px; background: var(--glass); border: 1px solid var(--border); }
+.board-tools input[type=range] { width: 90px; accent-color: var(--accent); }
+.game-canvas { width: min(600px, 100%); border-radius: var(--r-lg); background: #0b1424; border: 1px solid var(--border); box-shadow: 0 24px 50px -20px var(--shadow); touch-action: none; } .game-canvas.tall { width: min(360px, 100%); }
+.dpad { display: grid; gap: 6px; justify-items: center; } .dpad div { display: flex; gap: 6px; } .dpad button { width: 56px; height: 56px; border-radius: 16px; border: 1px solid var(--border); background: var(--glass-strong); color: var(--text); font-size: 1.2rem; cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .dpad { display: none; } }
+.tracks { display: grid; gap: 8px; width: min(600px, 100%); text-align: start; } .tracks > div { display: grid; grid-template-columns: 90px 1fr 50px; gap: 10px; align-items: center; font-size: var(--fs-sm); } .tracks span:last-child { color: var(--bad); }
+.result-card { border-color: var(--accent); animation: pop .5s var(--ease); }
+
+/* إكس أو: حجم ثابت لا يتغير عند اللعب */
+.ttt { aspect-ratio: 1; grid-template-rows: repeat(3, minmax(0, 1fr)); }
+.ttt-cell { aspect-ratio: auto; min-width: 0; min-height: 0; padding: 0; overflow: hidden; line-height: 1; touch-action: manipulation; }
+.ttt-cell:not(:disabled):hover { transform: none; }
+.pad { display: flex; gap: 16px; direction: ltr; justify-content: center; }
+.pad button { min-width: 110px; min-height: 60px; font-size: 1.8rem; touch-action: manipulation; user-select: none; }
+
+.partner-pop { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; pointer-events: none; }
+.partner-pop > div { display: grid; justify-items: center; gap: 12px; padding: 24px 32px; border-radius: 28px; background: var(--solid); border: 2px solid var(--accent); animation: partner-in 3s both; }
+@keyframes partner-in { 0% { opacity: 0; transform: scale(.4); } 15% { opacity: 1; transform: scale(1.06); } 25%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-30px); } }
+.music { position: fixed; z-index: 90; left: 12px; top: calc(72px + env(safe-area-inset-top, 0px)); }
+.music .btn { width: 46px; height: 46px; padding: 0; border-radius: 50%; }
+.music .playing { animation: beat 1s infinite; }
+@keyframes beat { 50% { transform: scale(1.15); } }
+
+.card-icon { width: 56px; height: 56px; margin: 8px auto; color: var(--accent); }
+.card-show { display: grid; justify-items: center; gap: 12px; animation: pop .35s var(--ease); }
+
+.swatch { width: 32px; height: 32px; border-radius: 50%; border: 2px solid #fff; cursor: pointer; }
+.hand { display: inline-block; font-size: 3rem; line-height: 1.2; animation: shake .6s 2; }
+@keyframes shake { 25% { transform: translateY(-10px) rotate(-12deg); } 75% { transform: translateY(6px) rotate(8deg); } }
+
+.ringing { animation: beat 1s infinite; }
+
+.site-logo { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); }
+.modal.invite { animation: partner-pulse .6s 3; border: 2px solid var(--accent); text-align: center; }
+@keyframes partner-pulse { 50% { transform: scale(1.05) rotate(1deg); } }
+.big-icon { font-size: 1.7rem; animation: beat 2.4s infinite; }
+.gift-grid .art { animation: beat 2s infinite; filter: drop-shadow(0 8px 8px #0008); }
+
+.love-btn { position: fixed; z-index: 90; left: 12px; top: calc(126px + env(safe-area-inset-top, 0px)); width: 46px; height: 46px; padding: 0; border-radius: 50%; }
+.love-flip { display: grid; justify-items: center; gap: 12px; padding: 32px 20px; border-radius: 20px; text-align: center; color: #5a1030; background: linear-gradient(160deg, #fff, #ffd1e3); border: 3px solid #ff5fa2; animation: flip .7s; }
+.love-flip span { font-size: 3rem; }
+.love-flip p { font-size: 1.3rem; font-weight: 700; }
+@keyframes flip { from { transform: perspective(800px) rotateY(180deg); } to { transform: perspective(800px) rotateY(0); } }
+
+/* الأزرار العائمة تحت علشان ما تغطيش أزرار الشات */
+.music { top: auto; bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+.love-btn { top: auto; bottom: calc(150px + env(safe-area-inset-bottom, 0px)); }
+#bg::before { opacity: .18; }
+/* الهدايا: علبة بشريطة وحركة خفيفة */
+.card.gift { position: relative; overflow: hidden; border: 1px solid #ff8fb5; box-shadow: 0 10px 30px #ff5fa233; transition: transform .2s; }
+.card.gift::before { content: "🎀"; position: absolute; top: 6px; inset-inline-end: 8px; font-size: 1.4rem; }
+.card.gift:active { transform: scale(.97); }
+.card.gift svg { width: 84px; height: 84px; animation: float 3s ease-in-out infinite; filter: drop-shadow(0 8px 10px #0006); }
+/* بطاقة الحب: ورقة بإطار داخلي */
+.card-show > * { max-width: 100%; }
+.card-show svg { border-radius: 16px; box-shadow: 0 18px 40px #0008, 0 0 0 6px #fff, 0 0 0 9px #ff8fb5; margin-block: 10px; }
+/* زر إضافة سؤال */
+[data-addq] { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; font-weight: 700; color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent2)); }
+[data-addq][hidden] { display: none; }
+[data-addq] img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; }
