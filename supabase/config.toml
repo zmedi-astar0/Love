@@ -1,0 +1,2 @@
+[functions.platform]
+verify_jwt = true
