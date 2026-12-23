@@ -25,10 +25,15 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+      - name: Assemble static site
+        run: |
+          mkdir _site
+          cp index.html recovery.html manifest.json sw.js .nojekyll _site/
+          cp -R assets css js _site/
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: public
+          path: _site
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4

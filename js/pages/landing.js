@@ -11,7 +11,6 @@ export function mount(el) {
       <div class="row wrap" style="justify-content:center">
         <a class="btn btn-primary" href="#/register">${t('إنشاء حساب')}</a>
         <a class="btn" href="#/login">${t('تسجيل الدخول')}</a>
-        <a class="btn" href="#/solo">اللعب الفردي</a>
       </div>
       <div class="features">
         <div class="card feature">${icon('lock')}<b>خاصة بالكامل</b><span class="muted">جلسة لشخصين فقط بكود دعوة فريد، ولا أحد يدخل غيركما.</span></div>
