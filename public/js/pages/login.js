@@ -2,7 +2,6 @@ import { html } from '../lib/dom.js';
 import { api } from '../api.js';
 import { go } from '../router.js';
 import { setBootstrap } from '../main.js';
-import { connectSocket } from '../socket.js';
 import { authLayout, pwField, bindForm } from './authKit.js';
 import { t } from '../i18n.js';
 
@@ -17,6 +16,6 @@ export function mount(el) {
     </form>`, html`ليس لديك حساب؟ <a class="grad-text" href="#/register"><b>${t('إنشاء حساب')}</b></a>`).s;
   bindForm(el, async (d) => {
     const b = await api.post('/api/auth/login', d);
-    setBootstrap(b); connectSocket(); go('/home');
+    setBootstrap(b); go('/home');
   });
 }

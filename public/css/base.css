@@ -21,7 +21,7 @@ img, svg, canvas { display: block; max-width: 100%; }
 #bg { position: fixed; inset: 0; z-index: -1; overflow: hidden;
   background: radial-gradient(120% 90% at 20% 0%, var(--bg3), transparent 60%), linear-gradient(160deg, var(--bg1), var(--bg2)); transition: background var(--dur); }
 /* صورة الموقع: طبقة خلفية تحت الكتل الضوئية، والثيمات تلوّنها */
-#bg::before { content: ""; position: absolute; inset: 0; background: url("/assets/site-image.jpg") center / cover no-repeat; opacity: var(--site-img-opacity, .55); filter: grayscale(1) contrast(1.05); transition: opacity var(--dur); }
+#bg::before { content: ""; position: absolute; inset: 0; background: url("../assets/site-image.jpg") center / cover no-repeat; opacity: var(--site-img-opacity, .55); filter: grayscale(1) contrast(1.05); transition: opacity var(--dur); }
 #bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, var(--bg1) 100%); opacity: .55; pointer-events: none; }
 :root[data-theme="pearl"] { --site-img-opacity: .16; }
 #bg i { position: absolute; width: 55vmax; height: 55vmax; border-radius: 50%; filter: blur(70px); opacity: .5; will-change: transform; }

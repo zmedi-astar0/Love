@@ -14,7 +14,7 @@ export function shell(active, content, { wide = false } = {}) {
   const bottom = NAV.map((n) => html`<a href="${n.href}" class="${n.id === active ? 'active' : ''}">${icon(n.icon)}<span>${t(n.label)}</span></a>`);
   return html`
     <header class="topbar">
-      <a href="#/home" class="logo"><img class="site-logo" src="/assets/site-image.jpg" alt=""><span>LOVE SPACE</span></a>
+      <a href="#/home" class="logo"><img class="site-logo" src="assets/site-image.jpg" alt=""><span>LOVE SPACE</span></a>
       <nav class="nav-links">${links}</nav>
       <span class="spacer"></span>
       <a href="#/notifications" class="btn btn-icon btn-ghost" style="position:relative" aria-label="${t('الإشعارات')}">${icon('bell')}<span class="badge" data-unread style="position:absolute;top:2px;inset-inline-end:2px" ${S.unread ? '' : 'hidden'}>${S.unread}</span></a>

@@ -7,7 +7,6 @@ import { api } from './api.js';
 import { route, startRouter, go } from './router.js';
 import { initThemeFromStorage, applyTheme, applyPerf } from './theme.js';
 import { setLang } from './i18n.js';
-import { connectSocket } from './socket.js';
 import { toast } from './lib/dom.js';
 
 initThemeFromStorage();
@@ -25,9 +24,9 @@ export function setBootstrap(b) {
 
 async function boot() {
   // الطلبات بالتوازي، والأيقونات لا تؤخر فتح الموقع
-  fetch('/assets/icons.svg').then((r) => r.text()).then((t) => document.body.insertAdjacentHTML('afterbegin', t)).catch(() => {});
+  fetch('assets/icons.svg').then((r) => r.text()).then((t) => document.body.insertAdjacentHTML('afterbegin', t)).catch(() => {});
   api.get('/api/config').then((c) => { S.config = { ...c, games: c.games?.filter((g) => g.key !== 'numberChallenge') }; }).catch(() => {});
-  try { setBootstrap(await api.get('/api/auth/me')); connectSocket(); } catch { S.user = null; }
+  try { setBootstrap(await api.get('/api/auth/me')); } catch { S.user = null; }
 
   const L = (p) => () => import(p);
   route('/', L('./pages/landing.js'), { guest: true });
@@ -41,11 +40,11 @@ async function boot() {
   route('/space', L('./pages/space.js'), { auth: true, needSession: true, key: 'space' });
   route('/space/:tab', L('./pages/space.js'), { auth: true, needSession: true, key: 'space' });
   route('/profile', L('./pages/profile.js'), { auth: true });
-  route('/solo', L('./pages/soloGames.js'), { auth: true });
+  route('/solo', L('./pages/soloGames.js'));
   route('/settings', L('./pages/settings.js'), { auth: true });
   route('/notifications', L('./pages/notifications.js'), { auth: true });
   await startRouter();
-  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('/sw.js').catch(() => {});
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 addEventListener('unhandledrejection', (e) => { console.error(e.reason); if (e.reason?.message) toast(e.reason.message, 'bad'); });
 boot();

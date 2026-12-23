@@ -14,7 +14,7 @@ export async function mount(el) {
   let room = null; let ui = null; let uiKey = null; let loading = false; let celebrated = false;
 
   el.innerHTML = html`<div class="game-wrap">
-    <div class="card tight game-head"><b id="g-name" class="h3"></b><span class="spacer"></span><div class="scoreboard" id="g-score"></div><button class="btn btn-sm" data-addq hidden><img src="/assets/site-image.jpg" alt=""> أضف سؤالك</button><button class="btn btn-sm btn-ghost" data-leave>${icon('x')} خروج</button></div>
+    <div class="card tight game-head"><b id="g-name" class="h3"></b><span class="spacer"></span><div class="scoreboard" id="g-score"></div><button class="btn btn-sm" data-addq hidden><img src="assets/site-image.jpg" alt=""> أضف سؤالك</button><button class="btn btn-sm btn-ghost" data-leave>${icon('x')} خروج</button></div>
     <div id="g-banner"></div><div id="g-stage" class="game-stage"></div><div id="g-over"></div></div>`.s;
   const $ = (s) => el.querySelector(s);
 
